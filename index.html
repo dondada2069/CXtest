@@ -33,14 +33,12 @@
 
 <!--
   TEST LANDING PAGE — testcx.buunix.com
-  이 버튼은 REDIRECT_URL로 지정된 트래킹 링크로 이동함.
-  현재 URL은 마르셀로가 보낸 track.buunix.com 링크(코스티안틴 확인상 미작동)로 임시 세팅.
-  dev.buunix.com 기준 정상 작동하는 트래킹 링크 확정되면 아래 REDIRECT_URL 값만 교체.
-  쿼리 파라미터(afp 등)는 그대로 유지하면서 landing page 진입 시점의 UTM/클릭ID를
-  그대로 붙여서 넘기고 싶다면, 이 스크립트에서 location.search를 이어붙이는 로직도 가능.
+  버튼 클릭 시 NuxGame dev 환경 회원가입 모달로 이동.
+  랜딩페이지 진입 시 CX가 붙여준 쿼리스트링(affid, cxd 등)을 그대로 이어붙여서
+  회원가입 단계까지 클릭 추적이 끊기지 않게 처리함.
 -->
 <script>
-  const REDIRECT_URL = "https://track.buunix.com/visit/?bta=2288&brand=buunix&afp=testbuunix"; // TODO: dev.buunix.com 링크로 교체
+  const REDIRECT_URL = "https://dev.buunix.com/?modal=registration";
 </script>
 
 <a id="enterBtn" class="btn" href="#">ENTER</a>
@@ -48,10 +46,12 @@
 <script>
   document.getElementById('enterBtn').addEventListener('click', function(e) {
     e.preventDefault();
-    // 랜딩페이지 진입 시 붙어온 쿼리스트링(afp0~9, fbclid, ttclid 등)을 유지해서 넘기고 싶으면 아래 주석 해제
-    // const params = window.location.search;
-    // window.location.href = REDIRECT_URL + (params ? (REDIRECT_URL.includes('?') ? '&' : '?') + params.slice(1) : '');
-    window.location.href = REDIRECT_URL;
+    // 랜딩페이지 진입 시 붙어온 쿼리스트링(affid, cxd 등)을 그대로 유지해서 넘김
+    const params = window.location.search; // 예: "?affid=2288&cxd=2288_356033"
+    const target = params
+      ? REDIRECT_URL + (REDIRECT_URL.includes('?') ? '&' : '?') + params.slice(1)
+      : REDIRECT_URL;
+    window.location.href = target;
   });
 </script>
 
